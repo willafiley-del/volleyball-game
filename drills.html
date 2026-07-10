@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VolleyEV Coaches' Drills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#1746a2;--red:#e63946;--ink:#172b5e;--line:#d6e1fa}*{box-sizing:border-box}body{margin:0;background:#f7faff;color:var(--ink);font-family:Quicksand,Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:45px 24px 70px}.back{color:var(--blue);font-weight:700;text-decoration:none}h1{font:68px Parisienne,cursive;color:var(--red);margin:16px 0 3px}p{color:#65718a}.intro{max-width:600px;line-height:1.6}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 17px}.filters button{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:20px;padding:8px 12px;font:700 11px Quicksand;cursor:pointer}.filters button.active{background:var(--blue);border-color:var(--blue);color:#fff}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.drill{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;min-height:190px}.drill small{color:var(--red);font-weight:700;letter-spacing:.7px}.drill h2{font-size:18px;margin:12px 0 7px}.drill p{font-size:12px;line-height:1.55;margin:0}.tags{margin-top:14px;font-size:10px;color:var(--blue);font-weight:700}@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.grid{grid-template-columns:1fr}h1{font-size:56px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">← Back to Court</a>
+    <h1>Coaches' drills</h1>
+    <p class="intro">A grab-and-go collection for practices. Choose a category, then use the setup and focus cue to run the drill.</p>
+    <div class="filters" id="filters"></div>
+    <section class="grid" id="drills"></section>
+  </main>
+  <script>
+    const drills=[
+      ["Passing","Partner Pepper","Pairs pass, set, and hit with control before the ball touches the floor.","2 players · 5 min"],
+      ["Passing","Three-Person Weave","Three players move down court while passing in a triangle.","3 players · communication"],
+      ["Passing","Serve-Receive Lanes","Servers target seams while passers earn points for balls to target.","6+ players · target passing"],
+      ["Serving","Zone Serving","Players call a zone, then serve to it; score only accurate serves.","Any size · accuracy"],
+      ["Serving","Pressure Ladder","Make a serve to advance; miss and return one rung.","Any size · pressure"],
+      ["Defense","Dig to Target","Coach hits balls; defenders dig to a marked setter target.","4+ players · platform control"],
+      ["Defense","Tip Coverage Circle","Defenders react to tips and roll shots inside a small circle.","5+ players · reading"],
+      ["Defense","Block & Cover","Blockers close the seam while back row covers the deflection.","6+ players · teamwork"],
+      ["Attacking","Approach Lines","Hitters rehearse three-step approaches and arm swings without a ball.","Any size · footwork"],
+      ["Attacking","Middle Quick Race","Setter and middles repeat quick connections against a passive block.","3+ players · timing"],
+      ["Attacking","Cross-Court Challenge","Hitters score by landing controlled attacks in a cross-court target.","4+ players · shot control"],
+      ["Game Play","Wash Drill","Teams must win two rallies in a row to earn one point.","6+ players · compete"],
+      ["Game Play","Queen of the Court","Short games; winning side stays while challengers rotate in.","8+ players · energy"],
+      ["Game Play","Six vs. Six Bonus Ball","Play normal rally, then coach enters a bonus ball immediately.","12+ players · transition"]
+    ];
+    let active="All";
+    function render(){let shown=drills.filter(d=>active==="All"||d[0]===active);document.querySelector("#drills").innerHTML=shown.map(d=>'<article class="drill"><small>'+d[0].toUpperCase()+'</small><h2>'+d[1]+'</h2><p>'+d[2]+'</p><div class="tags">'+d[3]+'</div></article>').join("")}
+    ["All",...new Set(drills.map(d=>d[0]))].forEach(name=>{let b=document.createElement("button");b.textContent=name;b.classList.toggle("active",name===active);b.onclick=()=>{active=name;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x.textContent===name));render()};document.querySelector("#filters").append(b)});render();
+  </script>
+</body>
+</html>

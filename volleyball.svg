@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs><clipPath id="ball"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+  <g clip-path="url(#ball)" stroke="#132d67" stroke-width="3.5" stroke-linejoin="round">
+    <rect width="200" height="200" fill="#fff"/>
+    <path d="M-8 64C47 49 94 50 134 79c18-18 24-45 23-79H-8z" fill="#e63946"/>
+    <path d="M138 79c27-21 40-51 42-89l35 18v119c-38-8-61-24-77-48z" fill="#1746a2"/>
+    <path d="M-5 104c38-12 77-8 107 13 9 7 18 15 26 23-15 19-28 37-30 62H-5z" fill="#1746a2"/>
+    <path d="M125 140c25 23 49 35 89 35v35H89c8-27 20-49 36-70z" fill="#e63946"/>
+    <path d="M35 109c-5 41 12 76 51 104H16c-25-30-29-72-20-109z" fill="#e63946"/>
+    <path d="M61 109c-4 39 12 72 46 101H78c-35-29-49-65-43-101z" fill="#fff"/>
+    <path d="M101 117c-7 27 3 59 31 93h-28c-28-29-41-61-34-98z" fill="#fff"/>
+    <path d="M134 79c-13 20-27 32-45 38" fill="none"/>
+    <path d="M-4 64c64-16 109-13 138 15" fill="none"/>
+    <path d="M125 140c25-4 54-20 89-43" fill="none"/>
+    <path d="M35 109c20-6 44-3 66 8" fill="none"/>
+  </g>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#132d67" stroke-width="4"/>
+</svg>
